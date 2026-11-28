@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הספר • ספר המתכונים שלי</title>
+  <meta name="theme-color" content="#006A63" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="הספר" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23006A63'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23006A63'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealDeep: '#006A63',
+            tealDark: '#00504A',
+            terracotta: '#C85A32',
+            terracottaLight: '#FDEEE8',
+            mintSoft: '#F4FBF8',
+            mintBadge: '#9DF2E7',
+            amberOpt: '#FEF3C7',
+            amberText: '#92400E',
+          },
+          fontFamily: {
+            sans: ['Rubik', 'Heebo', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Rubik', 'Heebo', system-ui, -apple-system, sans-serif;
+      background-color: #F6FBF9;
+      color: #1E293B;
+    }
+    .step-done {
+      opacity: 0.58;
+      text-decoration: line-through;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-tealDeep text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg bg-tealDark hover:bg-white/15 transition" aria-label="תפריט מתכונים">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button id="goHomeBtn" type="button" class="flex items-center gap-2.5 text-right group min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0 group-hover:bg-white/25 transition">🍳</span>
+          <div class="truncate">
+            <h1 class="text-lg sm:text-xl font-bold leading-tight truncate">ספר המתכונים שלי</h1>
+            <p class="text-xs text-teal-100 hidden sm:block">מסודר לפי א'-ב' • כמויות דינמיות • טיימר מובנה</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Active Timer Pill -->
+        <div id="globalTimerPill" class="hidden items-center gap-2 bg-terracotta text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow">
+          <span id="globalTimerText">00:00</span>
+          <button id="globalTimerToggle" type="button" class="hover:underline text-xs bg-white/20 px-2 py-0.5 rounded-full">השהה</button>
+          <button id="globalTimerStop" type="button" class="hover:bg-white/20 rounded-full p-0.5" aria-label="עצור טיימר">✕</button>
+        </div>
+
+        <button id="syncCloudBtn" type="button" class="bg-white/15 hover:bg-white/25 text-white font-medium text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-xl transition flex items-center gap-1.5" title="משיכת מתכונים עדכניים מהענן">
+          <span id="syncIcon">🔄</span>
+          <span id="syncStatusText" class="hidden md:inline">סנכרן</span>
+        </button>
+
+        <button id="openAddModalBtn" type="button" class="bg-mintBadge text-tealDark hover:bg-teal-200 font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
+          <span>+</span>
+          <span class="hidden sm:inline">מתכון חדש</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar (Alphabetical Recipe List) -->
+    <aside id="sidebar" class="fixed lg:sticky top-[60px] right-0 z-40 h-[calc(100vh-60px)] w-72 bg-white border-l border-slate-200 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 shadow-xl lg:shadow-none">
+      <div class="p-3.5 border-b border-slate-100 space-y-2.5">
+        <button id="sidebarIndexBtn" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-sm transition bg-tealDeep text-white">
+          <span class="flex items-center gap-2"><span>📋</span> אינדקס מתכונים</span>
+          <span id="recipeCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-white/20">10</span>
+        </button>
+        <div class="relative">
+          <input id="searchInput" type="text" placeholder="חיפוש מתכון או מצרך..." class="w-full text-sm bg-mintSoft border border-slate-200 rounded-xl pr-9 pl-3 py-2 focus:outline-none focus:ring-2 focus:ring-tealDeep/30 focus:border-tealDeep" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+        </div>
+      </div>
+
+      <nav id="sidebarList" class="flex-1 overflow-y-auto custom-scroll p-2.5 space-y-1">
+        <!-- Populated dynamically in alphabetical order -->
+      </nav>
+
+      <div class="p-3 border-t border-slate-100 bg-mintSoft/70 text-[11px] text-slate-500 flex items-center justify-between">
+        <span>מקרא:</span>
+        <span class="inline-flex items-center gap-1.5 bg-amberOpt text-amberText px-2 py-0.5 rounded-md font-medium">שורה אופציונלית</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <!-- Rendered dynamically (Index View or Recipe Detail View) -->
+    </main>
+  </div>
+
+  <!-- Add Recipe Modal -->
+  <div id="addRecipeModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-tealDeep text-white px-5 py-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold">הוספת מתכון חדש לספר</h2>
+        <button id="closeAddModalBtn" type="button" class="text-white/80 hover:text-white text-xl leading-none px-2">✕</button>
+      </div>
+      <form id="addRecipeForm" class="p-5 overflow-y-auto custom-scroll space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">שם המתכון *</label>
+            <input id="newTitle" type="text" required placeholder="למשל: שקשוקה חריפה" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">קטגוריה</label>
+            <input id="newCategory" type="text" placeholder="מנה עיקרית / תוספת / חלבון" value="מנה עיקרית" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">כמות מנות בסיס *</label>
+            <input id="newServings" type="number" min="1" step="0.5" required value="2" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">ציוד נדרש</label>
+            <input id="newEquipment" type="text" placeholder="מחבת עמוקה, סכין, קרש חיתוך" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">הערת גודל מנה</label>
+          <input id="newServingNote" type="text" placeholder="למשל: מנה גדולה ומשביעה" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">מצרכים (שורה לכל מצרך: שם | כמות | יחידה | אופציונלי)</label>
+          <textarea id="newIngredients" rows="4" required placeholder="ביצים | 4 | יחידות&#10;עגבניות מרוסקות | 400 | גרם&#10;פלפל חריף | 1 | יחידה | אופציונלי" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">1. הכנות מקדימות (שורה לכל שלב: תיאור | דקות | אופציונלי)</label>
+          <textarea id="newPrep" rows="2" placeholder="קיצוץ בצל ושום | 5" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">2. שלבי הבישול (שורה לכל שלב: תיאור | דקות | אופציונלי)</label>
+          <textarea id="newCook" rows="3" required placeholder="טיגון הבצל והשום במחבת | 5&#10;הוספת העגבניות ובישול | 10" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealDeep"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="cancelAddModalBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-medium">ביטול</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-tealDeep text-white hover:bg-tealDark font-semibold shadow-sm">שמור בספר</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    const INITIAL_RECIPES = [
+      {
+        id: 'bulgur-spices',
+        title: 'בורגול עם תבלינים',
+        category: 'תוספת / טבעוני',
+        baseServings: 2,
+        servingNote: 'חצי כוס בורגול יבש למנה גדולה ומשביעה',
+        equipment: ['סיר בינוני עם מכסה', 'מסננת דקה', 'קומקום'],
+        sources: [
+          { label: 'חוות תקוע – מדריך בורגול', url: 'https://tekoafarms.co.il/%D7%90%D7%99%D7%9A-%D7%9E%D7%9B%D7%99%D7%A0%D7%99%D7%9D-%D7%91%D7%95%D7%A8%D7%92%D7%95%D7%9C/' },
+          { label: 'רון יוחננוב – בורגול דק ותיבול', url: 'https://www.ronyohananov.com/post/%D7%91%D7%95%D7%A8%D7%92%D7%95%D7%9C-%D7%93%D7%A7' }
+        ],
+        ingredients: [
+          { section: 'בסיס', name: 'בורגול עבה (או בינוני)', qty: 1, unit: 'כוס', note: '', optional: false },
+          { section: 'בסיס', name: 'מים רותחים', qty: 1.5, unit: 'כוסות', note: 'יחס 1:1.5 לבורגול', optional: false },
+          { section: 'בסיס', name: 'שמן זית', qty: 2, unit: 'כפות', note: '', optional: false },
+          { section: 'בסיס', name: 'בצל בינוני קצוץ דק', qty: 1, unit: 'יחידה', note: '', optional: false },
+          { section: 'בסיס', name: 'שום כתוש', qty: 2, unit: 'שיניים', note: 'אופציונלי', optional: true },
+          { section: 'תבלינים', name: 'מלח', qty: 0.75, unit: 'כפית', note: '', optional: false },
+          { section: 'תבלינים', name: 'פלפל שחור גרוס', qty: 0.25, unit: 'כפית', note: '', optional: false },
+          { section: 'תבלינים', name: 'כמון טחון', qty: 0.5, unit: 'כפית', note: '', optional: false },
+          { section: 'תבלינים', name: 'כורכום', qty: 0.5, unit: 'כפית', note: '', optional: false },
+          { section: 'תבלינים', name: 'פפריקה מתוקה', qty: 0.5, unit: 'כפית', note: '', optional: false },
+          { section: 'תבלינים', name: 'בהרט או קינמון', qty: 0.25, unit: 'כפית', note: 'אופציונלי — לעומק ארומטי', optional: true },
+          { section: 'להגשה', name: 'פטרוזיליה או כוסברה קצוצה', qty: 2, unit: 'כפות', note: 'אופציונלי', optional: true },
+          { section: 'להגשה', name: 'שקדים קלויים או צנוברים', qty: 2, unit: 'כפות', note: 'אופציונלי', optional: true }
+        ],
+        prepSteps: [
+          { text: 'שוטפים את הבורגול במסננת דקה תחת מים זורמים ומסננים היטב.', minutes: 2, note: '', optional: false },
+          { text: 'קוצצים דק את הבצל (וכותשים שום וקוצצים עשבי תיבול אם משתמשים).', minutes: 4, note: '', optional: false },
+          { text: 'מרתיחים מים בקומקום.', minutes: 3, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'מחממים שמן זית בסיר על אש בינונית ומטגנים את הבצל עד להזהבה.', minutes: 5, note: '', optional: false },
+          { text: 'מוסיפים שום (אופציונלי) ואת כל התבלינים ומערבבים כחצי דקה לפתיחת טעמים.', minutes: 1, note: '', optional: false },
+          { text: 'מוסיפים את הבורגול המסונן ומטגנים קלות תוך ערבוב לציפוי הגרגרים.', minutes: 2, note: '', optional: false },
+          { text: 'יוצקים את המים הרותחים, מערבבים, מביאים לרתיחה, מכסים ומבשלים על אש נמוכה.', minutes: 15, note: '', optional: false },
+          { text: 'מכבים את האש ומשאירים מכוסה למנוחה וספיגת אדים, ואז מאווררים במזלג.', minutes: 5, note: '', optional: false },
+          { text: 'מפזרים מעל עשבי תיבול קצוצים ושקדים/צנוברים קלויים ומגישים.', minutes: 1, note: 'אופציונלי', optional: true }
+        ]
+      },
+      {
+        id: 'carrot-onion-rice',
+        title: 'גזר עם בצל ואורז',
+        category: 'תוספת / טבעוני',
+        baseServings: 2,
+        servingNote: 'חצי כוס אורז יבש + גזר שלם למנה גדולה',
+        equipment: ['מחבת', 'סיר עם מכסה', 'פומפייה'],
+        sources: [],
+        ingredients: [
+          { section: 'בסיס', name: 'אורז (לבן / בסמטי)', qty: 1, unit: 'כוס', note: '', optional: false },
+          { section: 'בסיס', name: 'מים', qty: 2, unit: 'כוסות', note: 'פי 2 מנפח האורז', optional: false },
+          { section: 'ירקות', name: 'בצל בינוני', qty: 1, unit: 'יחידה', note: 'קצוץ', optional: false },
+          { section: 'ירקות', name: 'גזר בינוני', qty: 2, unit: 'יחידות', note: 'מגורר לרצועות דקות', optional: false },
+          { section: 'תיבול', name: 'שמן זית', qty: 3, unit: 'כפות', note: 'כ-2 כפות לטיגון + 1 כף למי הבישול', optional: false },
+          { section: 'תיבול', name: 'מלח', qty: 1, unit: 'כפית', note: 'למי הבישול', optional: false },
+          { section: 'תיבול', name: 'פלפל שחור גרוס', qty: 0.25, unit: 'כפית', note: 'אופציונלי', optional: true }
+        ],
+        prepSteps: [
+          { text: 'קוצצים את הבצל.', minutes: 3, note: '', optional: false },
+          { text: 'קולפים ומגרדים את הגזר לרצועות דקות.', minutes: 4, note: '', optional: false },
+          { text: 'שוטפים את האורז במסננת ומסננים.', minutes: 2, note: 'אופציונלי — לתוצאה אחד-אחד', optional: true }
+        ],
+        cookSteps: [
+          { text: 'מטגנים את הבצל במחבת עם שמן זית עד שהוא צרוב ושחום קלות.', minutes: 5, note: '', optional: false },
+          { text: 'מוסיפים את הגזר המגורר למחבת ומטגנים יחד כמה דקות.', minutes: 4, note: '', optional: false },
+          { text: 'במקביל: מרתיחים בסיר מים (פי 2 מנפח האורז) עם מלח וקצת שמן זית.', minutes: 4, note: 'במקביל לטיגון הירקות', optional: false },
+          { text: 'כשהמים רותחים מנמיכים לאש נמוכה, מכניסים פנימה אורז, בצל וגזר, מערבבים ומכסים.', minutes: 20, note: '', optional: false },
+          { text: 'מכבים את האש ונותנים לאורז לעמוד קצת בסיר מכוסה לפני ההגשה.', minutes: 5, note: '', optional: false }
+        ]
+      },
+      {
+        id: 'baked-fish',
+        title: 'דגים בתנור',
+        category: 'מנה עיקרית / דגים',
+        baseServings: 1,
+        servingNote: '2 פילטים (כ-300 גרם דג) למנה עיקרית נדיבה',
+        equipment: ['תבנית תנור', 'נייר אפייה', 'מברשת סיליקון'],
+        sources: [
+          { label: 'דג ישראלי טרי – זמני אפיית פילה', url: 'https://freshisraelifish.org/recipes/%D7%A4%D7%99%D7%9C%D7%94-%D7%90%D7%9E%D7%A0%D7%95%D7%9F-%D7%91%D7%AA%D7%A0%D7%95%D7%A8-%D7%A2%D7%9D-%D7%A8%D7%95%D7%98%D7%91-%D7%99%D7%A8%D7%95%D7%A7%D7%99%D7%9D-%D7%9E%D7%A7%D7%A4%D7%99%D7%A5/' },
+          { label: 'Ynet – כמה זמן אופים דג', url: 'https://www.ynet.co.il/food/article/s1xples71l' }
+        ],
+        ingredients: [
+          { section: 'בסיס', name: 'פילה דג (אמנון / סלמון / דניס / לברק)', qty: 2, unit: 'יחידות', note: 'כ-150–180 גרם ליחידה', optional: false },
+          { section: 'בסיס', name: 'שמן זית', qty: 1.5, unit: 'כפות', note: 'להברשה על הדגים', optional: false },
+          { section: 'תיבול', name: 'מלח דק', qty: 0.25, unit: 'כפית', note: 'טיפה מלח מעל הדגים', optional: false },
+          { section: 'תיבול', name: 'מלח גס (בתחתית מתחת לעור)', qty: 0.5, unit: 'כפית', note: 'אופציונלי — אסף אומר שכדאי', optional: true },
+          { section: 'תיבול', name: 'פלפל שחור גרוס', qty: 0.25, unit: 'כפית', note: 'אופציונלי — אפשר רק חלק מהתבלינים', optional: true },
+          { section: 'תיבול', name: 'טימין (יבש או טרי)', qty: 0.5, unit: 'כפית', note: 'אופציונלי', optional: true },
+          { section: 'תיבול', name: 'שום (כתוש או אבקת שום)', qty: 0.5, unit: 'כפית', note: 'אופציונלי — שום וצ\'ילי או רק שום', optional: true },
+          { section: 'תיבול', name: 'צ\'ילי גרוס', qty: 0.25, unit: 'כפית', note: 'אופציונלי — אפשר לוותר ולהשתמש רק בשום', optional: true }
+        ],
+        prepSteps: [
+          { text: 'מחממים תנור מראש ל-180 מעלות (חום עליון ותחתון).', minutes: 10, note: '', optional: false },
+          { text: 'מרפדים תבנית בנייר אפייה ומייבשים קלות את הדגים בנייר סופג.', minutes: 2, note: '', optional: false },
+          { text: 'מפזרים כמה גרגירי מלח גס בתחתית התבנית מתחת למקום שבו יונח עור הדג.', minutes: 1, note: 'אופציונלי (טיפ של אסף)', optional: true }
+        ],
+        cookSteps: [
+          { text: 'מניחים את הדגים בתבנית (עור כלפי מטה), מברישים במברשת בטיפה שמן זית ומפזרים מעל את התבלינים.', minutes: 3, note: 'אם חסר חלק מהתבלינים זה בסדר', optional: false },
+          { text: 'אופים ב-180 מעלות (חום עליון ותחתון) עד שהדגים נראים מוכנים ויפים — לא מתייבשים מדי ולא רוטטים מדי.', minutes: 15, note: '12–15 דק\' לפילה; 20–25 דק\' לדג שלם', optional: false }
+        ]
+      },
+      {
+        id: 'chicken-breast-marinade',
+        title: 'חזה עוף במרינדת סויה וטריאקי',
+        category: 'מנה עיקרית / חלבון / בשרי',
+        baseServings: 2,
+        servingNote: 'כ-300 גרם חזה עוף לפני צלייה למנה עיקרית גדולה ומשביעה',
+        equipment: ['קערה רחבה', 'מחבת פסים או רגילה (או תבנית תנור)'],
+        sources: [],
+        ingredients: [
+          { section: 'עוף', name: 'חזה עוף (פרוס לשניצלים עבים או קוביות)', qty: 600, unit: 'גרם', note: '500–700 גרם', optional: false },
+          { section: 'בסיס נוזלי', name: 'רוטב סויה איכותית', qty: 3, unit: 'כפות', note: '', optional: false },
+          { section: 'בסיס נוזלי', name: 'רוטב טריאקי', qty: 2, unit: 'כפות', note: '', optional: false },
+          { section: 'בסיס נוזלי', name: 'מיץ לימון טרי', qty: 0.5, unit: 'לימון', note: 'מוסיף רעננות ומרכך את הבשר', optional: false },
+          { section: 'בסיס נוזלי', name: 'שמן זית', qty: 2, unit: 'כפות', note: 'עוזר לצריבה יפה ושומר על הלחות', optional: false },
+          { section: 'חריפות ומתיקות', name: 'צ\'ילי גרוס', qty: 0.5, unit: 'כפית', note: 'או יותר לפי הטעם', optional: false },
+          { section: 'חריפות ומתיקות', name: 'דבש או סילאן', qty: 1, unit: 'כף', note: 'לאיזון הלימון ולקרמליזציה', optional: false },
+          { section: 'תיבול', name: 'שום כתוש', qty: 3, unit: 'שיניים', note: '', optional: false },
+          { section: 'תיבול', name: 'ג\'ינג\'ר טרי מגורד', qty: 0.5, unit: 'כפית', note: 'אופציונלי — משדרג פלאים', optional: true },
+          { section: 'תיבול', name: 'פלפל שחור גרוס', qty: 0.25, unit: 'כפית', note: '', optional: false },
+          { section: 'תיבול', name: 'מלח', qty: 0.1, unit: 'כפית', note: 'אופציונלי — הסויה והטריאקי מלוחים מאוד, מומלץ לוותר או לשים קורט קטן', optional: true }
+        ],
+        prepSteps: [
+          { text: 'פורסים את חזה העוף לשניצלים עבים או חותכים לקוביות, כותשים שום, סוחטים לימון ומגרדים ג\'ינג\'ר (אופציונלי).', minutes: 6, note: '', optional: false },
+          { text: 'מערבבים בקערה רחבה את כל מרכיבי המרינדה עד לקבלת נוזל אחיד.', minutes: 2, note: '', optional: false },
+          { text: 'מכניסים את חזה העוף למרינדה, מוודאים שכל הנתחים עטופים היטב ומשרים במקרר.', minutes: 30, note: 'מינימום 30 דק\'; שעתיים ייתנו תוצאה עסיסית בהרבה', optional: false }
+        ],
+        cookSteps: [
+          { text: 'צריבה במחבת: מחממים מחבת פסים/רגילה על אש גבוהה וצורבים 3–4 דק\' מכל צד עד השחמה יפה (לחלופין בתנור: 200 מעלות ל-15–20 דק\', להיזהר לא לייבש).', minutes: 8, note: '8 דק\' במחבת / 15–20 דק\' בתנור', optional: false },
+          { text: 'שדרוג רוטב במחבת: שופכים פנימה את שאריות המרינדה מהקערה ומצמצמים לרוטב סמיך ומבריק שעוטף את העוף.', minutes: 3, note: 'אופציונלי — מומלץ מאוד', optional: true }
+        ]
+      },
+      {
+        id: 'tofu-tikka-masala',
+        title: 'טופו טיקה מאסאלה',
+        category: 'מנה עיקרית / צמחוני',
+        baseServings: 4,
+        servingNote: 'חבילת טופו שלמה (300 גרם) + רוטב עשיר למנה עיקרית משביעה',
+        equipment: ['תבנית תנור ונייר אפייה (או אייר פרייר)', 'סיר רחב / מחבת עמוקה', 'בלנדר או בלנדר מוט', 'קערה גדולה'],
+        sources: [],
+        ingredients: [
+          { section: 'ארומטים', name: 'שום (קלוף וכתוש)', qty: 1, unit: 'ראש', note: 'כפית גדושה למרינדה והשאר (~1 כף) לרוטב', optional: false },
+          { section: 'ארומטים', name: 'ג\'ינג\'ר טרי (קלוף וכתוש/קצוץ דק)', qty: 0.5, unit: 'שורש', note: 'כפית גדושה למרינדה והשאר (~1 כף) לרוטב', optional: false },
+          { section: 'ארומטים', name: 'כוסברה טרייה', qty: 1, unit: 'צרור', note: 'להפריד: גבעולים קצוצים לרוטב, עלים להגשה', optional: false },
+          { section: 'טופו ומרינדה', name: 'טופו קשה (4 חבילות של 300 גרם)', qty: 1200, unit: 'גרם', note: 'מייבשים היטב וקורעים בידיים לצ\'אנקים', optional: false },
+          { section: 'טופו ומרינדה', name: 'יוגורט יווני סמיך (או טבעי רגיל)', qty: 3.5, unit: 'כפות', note: '3–4 כפות', optional: false },
+          { section: 'טופו ומרינדה', name: 'קורנפלור', qty: 2, unit: 'כפות', note: 'במקום קמח חומוס', optional: false },
+          { section: 'טופו ומרינדה', name: 'כמון טחון', qty: 1, unit: 'כפית', note: '', optional: false },
+          { section: 'טופו ומרינדה', name: 'כוסברה טחונה (למרינדה)', qty: 1, unit: 'כפית', note: '', optional: false },
+          { section: 'טופו ומרינדה', name: 'קיצ\'ן קינג מאסאלה (למרינדה)', qty: 1, unit: 'כפית', note: '', optional: false },
+          { section: 'טופו ומרינדה', name: 'שמן זית (לזילוף על הטופו)', qty: 2, unit: 'כפות', note: 'לפני הצלייה', optional: false },
+          { section: 'טופו ומרינדה', name: 'מלח ופלפל שחור (למרינדה)', qty: 1, unit: 'כפית', note: 'לפי הטעם', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'חמאה רגילה', qty: 50, unit: 'גרם', note: '', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'שמן זית או חמנייה', qty: 4, unit: 'כפות', note: '', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'בצלים סגולים קצוצים דק', qty: 2, unit: 'יחידות', note: '', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'פלפל ירוק חריף חתוך גס', qty: 1, unit: 'יחידה', note: 'לפי רמת החריפות הרצויה', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'עגבניות רגילות בשלות (קוביות)', qty: 2.5, unit: 'יחידות', note: '2–3 יח\', רצוי לקלף בחליטה קצרה', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'עגבניות שרי חצויות', qty: 175, unit: 'גרם', note: '150–200 גרם, ללא קילוף', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'רסק עגבניות', qty: 2, unit: 'כפות גדושות', note: '', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'מים רותחים', qty: 0.75, unit: 'כוס', note: 'חצי כוס עד כוס (+ מעט בסוף אם סמיך מדי)', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'שמנת מתוקה לבישול (או 38%)', qty: 0.5, unit: 'כוס', note: '', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'קיצ\'ן קינג מאסאלה (לרוטב)', qty: 1.5, unit: 'כפיות', note: '1 כפית לבישול + 0.5 כפית בסוף לרענון הארומה', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'כוסברה טחונה (לרוטב)', qty: 1, unit: 'כפית שטוחה', note: 'מחליפה זרעי כוסברה שלמים', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'כורכום', qty: 0.5, unit: 'כפית', note: 'הופחת כי הקיצ\'ן קינג מכיל כורכום', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'פפריקה מתוקה', qty: 1, unit: 'כפית', note: '', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'פפריקה חריפה או צ\'ילי חריף גרוס', qty: 0.25, unit: 'כפית', note: 'אופציונלי לחריפות (שמינית עד רבע כפית; לא רוטב צ\'ילי)', optional: true },
+          { section: 'רוטב טיקה מאסאלה', name: 'סוכר', qty: 0.5, unit: 'כפית', note: 'חצי עד כפית — מתחילים בחצי בגלל השרי ומתקנים בסוף', optional: false },
+          { section: 'רוטב טיקה מאסאלה', name: 'מלח ופלפל שחור (לרוטב)', qty: 1, unit: 'כפית', note: 'לפי הטעם', optional: false },
+          { section: 'להגשה', name: 'שמנת מתוקה (לזילוף)', qty: 1, unit: 'כף', note: 'אופציונלי — ליופי מעל המנה', optional: true },
+          { section: 'להגשה', name: 'פרוסות פלפל ירוק חריף', qty: 0.5, unit: 'יחידה', note: 'אופציונלי — לקישוט וחריפות', optional: true },
+          { section: 'להגשה', name: 'אורז בסמטי לבן מבושל', qty: 4, unit: 'מנות', note: 'אופציונלי — מומלץ מאוד להגשה בצד', optional: true }
+        ],
+        prepSteps: [
+          { text: 'קולפים וכותשים את ראש השום וקולפים וכותשים/קוצצים דק את חצי שורש הג\'ינג\'ר.', minutes: 8, note: 'משמשים גם למרינדה וגם לרוטב', optional: false },
+          { text: 'מפרידים כוסברה טרייה: קוצצים דק את הגבעולים לרוטב, ושומרים את העלים בצד להגשה.', minutes: 3, note: '', optional: false },
+          { text: 'קוצצים דק בצלים סגולים, חותכים גס פלפל ירוק, חוצים עגבניות שרי, וחותכים עגבניות רגילות לקוביות (רצוי לקלף בחליטה קצרה במים רותחים).', minutes: 10, note: '', optional: false },
+          { text: 'מייבשים היטב את הטופו בנייר סופג וקורעים בידיים לחתיכות גסות (צ\'אנקים) לספיגת רוטב טובה יותר.', minutes: 4, note: '', optional: false },
+          { text: 'מערבבים בקערה יוגורט, קורנפלור, כפית גדושה שום, כפית גדושה ג\'ינג\'ר, תבליני המרינדה, מלח ופלפל, ומצפים בעדינות את הטופו.', minutes: 3, note: '', optional: false },
+          { text: 'מנוחה במרינדה במקרר לפחות 20–30 דקות (אפשר שעה או לילה) + חימום תנור מראש ל-220 מעלות טורבו.', minutes: 25, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'מעבירים את הטופו לתבנית עם נייר אפייה, מזלפים שמן זית וצולים ב-220 מעלות טורבו (או אייר פרייר) עד ששחום וקריספי (להפוך פעם אחת באמצע).', minutes: 22, note: '20–25 דק\'', optional: false },
+          { text: 'בסיס הרוטב (במקביל לטופו): מחממים חמאה ושמן בסיר רחב ומטגנים בצל וגבעולי כוסברה על אש בינונית עד קרמול מלא והזהבה עמוקה.', minutes: 10, note: '', optional: false },
+          { text: 'פתיחת ארומטים: מוסיפים יתרת שום, ג\'ינג\'ר ופלפל ירוק חריף ומטגנים כחצי דקה עד שעולה ריח חזק.', minutes: 1, note: '', optional: false },
+          { text: 'העגבניות: מוסיפים עגבניות רגילות ועגבניות שרי, מכסים ומבשלים על אש בינונית עד ריכוך מלא והתפרקות.', minutes: 8, note: '7–8 דק\'', optional: false },
+          { text: 'איחוד וטחינה: מוסיפים רסק עגבניות, כל התבלינים (עם 1 כפית קיצ\'ן קינג) ומים רותחים, מרתיחים כמה דקות וטוחנים בבלנדר/בלנדר מוט למרקם חלק וקטיפתי.', minutes: 6, note: 'בזהירות על תחתית הסיר בבלנדר מוט', optional: false },
+          { text: 'סיום: מחזירים לסיר, מוסיפים שמנת מתוקה (ומעט מים רותחים אם סמיך מדי), מתקנים תיבול ומוסיפים עוד 0.5 כפית קיצ\'ן קינג בסוף.', minutes: 3, note: '', optional: false },
+          { text: 'מכניסים את הטופו הצלוי לרוטב, מערבבים בעדינות ומבשלים יחד 2–3 דקות.', minutes: 3, note: '', optional: false },
+          { text: 'הגשה: מזלפים טיפת שמנת מתוקה, מפזרים עלי כוסברה ופרוסות פלפל חריף ומגישים חם לצד אורז בסמטי.', minutes: 2, note: 'אופציונלי — קישוט והגשה', optional: true }
+        ]
+      },
+      {
+        id: 'green-tahini',
+        title: 'טחינה ירוקה',
+        category: 'מטבל / רוטב / טבעוני',
+        baseServings: 6,
+        servingNote: 'כ-6 מנות הגשה נדיבות של רוטב/מטבל (כ-3–4 כפות גדושות למנה)',
+        equipment: ['מעבד מזון או בלנדר', 'מסחטת לימון'],
+        sources: [],
+        ingredients: [
+          { section: 'בסיס', name: 'טחינה גולמית איכותית', qty: 1, unit: 'כוס', note: '', optional: false },
+          { section: 'בסיס', name: 'מים קרים מאוד (עדיף מי קרח)', qty: 0.85, unit: 'כוס', note: '3/4 עד 1 כוס — למרקם אוורירי וצבע בהיר', optional: false },
+          { section: 'בסיס', name: 'מיץ לימון סחוט טרי', qty: 1.5, unit: 'לימונים', note: 'מ-1 עד 2 לימונים לפי העדפת חמיצות', optional: false },
+          { section: 'ירוקים וארומטים', name: 'עשבי תיבול טריים ושטופים (חצי כוסברה וחצי פטרוזיליה)', qty: 1, unit: 'צרור', note: 'אפשר גם רק אחד מהם', optional: false },
+          { section: 'ירוקים וארומטים', name: 'שום קלוף', qty: 2.5, unit: 'שיניים', note: '2–3 שיניים', optional: false },
+          { section: 'תיבול', name: 'מלח', qty: 1, unit: 'כפית', note: 'פחות או יותר לפי הטעם', optional: false },
+          { section: 'תיבול', name: 'כמון טחון', qty: 0.15, unit: 'כפית', note: 'אופציונלי — קורט למעט עומק', optional: true }
+        ],
+        prepSteps: [
+          { text: 'שוטפים היטב את עשבי התיבול, קולפים את שיני השום, סוחטים מיץ לימון טרי ומכינים מים קרים מאוד / מי קרח.', minutes: 5, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'טחינה ראשונית לירוק בוהק: שמים במעבד מזון/בלנדר את עשבי התיבול, השום, מיץ הלימון וכרבע כוס מהמים הקרים וטוחנים עד לנוזל ירוק חלק לגמרי בלי חתיכות עלים.', minutes: 2, note: 'סוד הצבע הבוהק והמרקם החלק', optional: false },
+          { text: 'מוסיפים את הטחינה הגולמית ושאר המים הקרים וטוחנים בפולסים או במהירות בינונית עד להסמכה ומרקם אחיד וקרמי.', minutes: 2, note: '1–2 דק\'', optional: false },
+          { text: 'טועמים ומתקנים תיבול (מלח, לימון או עוד טיפה מים קרים אם סמיך מדי) ומעבדים שוב קצרות.', minutes: 1, note: '', optional: false }
+        ]
+      },
+      {
+        id: 'salmon-ceviche-labneh',
+        title: 'סביצ\'ה סלמון על לבנה',
+        category: 'מנה עיקרית / דגים / אירוח',
+        baseServings: 3,
+        servingNote: 'כ-200 גרם סלמון + אבוקדו ולבנה למנה עיקרית משביעה; כמנת פתיחה לאירוח מספיק ל-5–6 סועדים',
+        equipment: ['צלחת הגשה גדולה ושטוחה', 'קערת ערבוב', 'סכין חדה', 'מסחטת הדרים'],
+        sources: [],
+        ingredients: [
+          { section: 'בסיס', name: 'קוביות סלמון טרי (ללא עור ועצמות, לאכילה נאה)', qty: 600, unit: 'גרם', note: 'לשמור בקירור עד רגע ההכנה!', optional: false },
+          { section: 'בסיס', name: 'אבוקדו גדול (או 2 בינוניים)', qty: 1, unit: 'יחידה', note: 'בשל אבל יציב, קוביות', optional: false },
+          { section: 'בסיס', name: 'מלפפונים פריכים', qty: 2, unit: 'יחידות', note: 'עדיף בלי גרעינים (שלא יגירו נוזלים), קוביות', optional: false },
+          { section: 'בסיס', name: 'צנוניות', qty: 4.5, unit: 'יחידות', note: '4–5 יחידות, פרוסות לעיגולים דקים מאוד', optional: false },
+          { section: 'בסיס', name: 'גרגירי רימון (או 1 אפרסמון קטן-בינוני קשה ומתוק)', qty: 0.33, unit: 'כוס', note: '', optional: false },
+          { section: 'בסיס', name: 'כוסברה טרייה קצוצה גס (או פטרוזיליה + נענע)', qty: 0.5, unit: 'צרור', note: '', optional: false },
+          { section: 'תיבול', name: 'מיץ לימון טרי', qty: 1.5, unit: 'לימונים', note: '1.5–2 לימונים — להתחיל בפחות בגלל הלבנה ולתקן', optional: false },
+          { section: 'תיבול', name: 'מיץ תפוזים סחוט טרי', qty: 2.5, unit: 'כפות', note: '2–3 כפות (כחצי תפוז)', optional: false },
+          { section: 'תיבול', name: 'שמן זית איכותי', qty: 5, unit: 'כפות', note: '3 כפות לסביצ\'ה + כ-2 כפות ללבנה ולזילוף מעל', optional: false },
+          { section: 'תיבול', name: 'מלח ים אטלנטי גס', qty: 0.5, unit: 'כפית', note: 'להתחיל בפחות כי הלבנה מלוחה', optional: false },
+          { section: 'תיבול', name: 'פלפל שחור גרוס', qty: 0.15, unit: 'כפית', note: 'קמצוץ', optional: false },
+          { section: 'להגשה', name: 'לבנה עדינה וקרמית (5%–9%)', qty: 1, unit: 'גביע', note: 'עדיף רגילה ולא לבנה עזים חמוצה מדי', optional: false },
+          { section: 'להגשה', name: 'פרוסות בגט / מחמצת קלויות או קרקרים', qty: 1, unit: 'יחידה', note: 'להגשה בצד', optional: false },
+          { section: 'להגשה', name: 'פלפל צ\'ילי טרי פרוס', qty: 1, unit: 'יחידה', note: 'אופציונלי — בקערית נפרדת בצד', optional: true }
+        ],
+        prepSteps: [
+          { text: 'חיתוך הירקות: חותכים מלפפונים (בלי גרעינים) ואבוקדו לקוביות בגודל קוביות הסלמון; פורסים צנוניות לעיגולים דקים מאוד; חותכים אפרסמון לקוביות קטנות (אם משתמשים) וקוצצים כוסברה גס.', minutes: 10, note: 'לשמור את הסלמון במקרר בינתיים', optional: false },
+          { text: 'סוחטים מיץ לימון ומיץ תפוזים וקולים פרוסות בגט/מחמצת.', minutes: 4, note: '', optional: false },
+          { text: 'הכנת הצלחת: מורחים שכבה דקה ואחידה של לבנה על צלחת הגשה גדולה ושטוחה (אם סמיכה מדי — פותחים קודם עם כף שמן זית) ומזלפים מעל מעט שמן זית.', minutes: 3, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'כבישה קצרה (5 דק\' לפני ההגשה): מעבירים את הסלמון הקר לקערה, מוסיפים מיץ לימון (להתחיל מ-1.5), מיץ תפוזים, מלח ופלפל, מערבבים בעדינות ומחכים 3–4 דקות בלבד.', minutes: 4, note: 'לא לכבוש יותר מדי זמן', optional: false },
+          { text: 'איחוד והגשה: מוסיפים 3 כפות שמן זית, אבוקדו, מלפפונים, צנוניות, רימון/אפרסמון וכוסברה ומקפלים בעדינות. טועמים יחד עם ביס לבנה ומתקנים מלח/לימון.', minutes: 3, note: '', optional: false },
+          { text: 'עורמים את הסביצ\'ה מעל הלבנה, מזלפים עוד טיפת שמן זית ומגישים מיד עם הלחם הקלוי.', minutes: 2, note: '', optional: false },
+          { text: 'מניחים קערית צ\'ילי טרי פרוס בצד לאוהבי החריף.', minutes: 1, note: 'אופציונלי', optional: true }
+        ]
+      },
+      {
+        id: 'protein-cookies',
+        title: 'עוגיות חלבון',
+        category: 'קינוח / חלבון',
+        baseServings: 9,
+        servingNote: '9 עוגיות של 12 גרם חלבון כל אחת; מנה נדיבה/אחרי אימון = 3 עוגיות (~36 גרם חלבון)',
+        equipment: ['קערה', 'מזלג', 'תבנית תנור', 'נייר אפייה'],
+        sources: [],
+        ingredients: [
+          { section: 'בסיס', name: 'בננות בשלות', qty: 2, unit: 'יחידות', note: 'למעוך היטב', optional: false },
+          { section: 'בסיס', name: 'אבקת חלבון (קרם עוגיות)', qty: 3, unit: 'סקופים', note: 'כ-12 גרם חלבון לעוגייה', optional: false },
+          { section: 'בסיס', name: 'שיבולת שועל', qty: 1.5, unit: 'כוסות', note: '', optional: false },
+          { section: 'בסיס', name: 'ביצה', qty: 1, unit: 'יחידה', note: '', optional: false },
+          { section: 'בסיס', name: 'חמאת בוטנים', qty: 100, unit: 'גרם', note: '', optional: false },
+          { section: 'תיבול', name: 'מלח', qty: 2, unit: 'קורטים', note: '', optional: false }
+        ],
+        prepSteps: [
+          { text: 'מחממים תנור מראש ל-160 מעלות ומרפדים תבנית בנייר אפייה.', minutes: 10, note: '', optional: false },
+          { text: 'מועכים את הבננות בקערה בעזרת מזלג.', minutes: 2, note: '', optional: false },
+          { text: 'מערבבים את כל המצרכים יחדיו לתערובת אחידה ויוצרים 9 עוגיות על התבנית.', minutes: 4, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'אופים בתנור שחומם מראש ל-160 מעלות למשך 7 דקות.', minutes: 7, note: '', optional: false },
+          { text: 'מוציאים ומניחים לצינון קצר להתייצבות לפני ההגשה/אחסון.', minutes: 5, note: '', optional: false }
+        ]
+      },
+      {
+        id: 'peanut-butter-chicken',
+        title: 'עוף בחמאת בוטנים',
+        category: 'מנה עיקרית / אסייתי / בשרי',
+        baseServings: 3,
+        servingNote: 'כ-330 גרם פרגיות לפני בישול + רוטב עשיר למנה עיקרית גדולה ומשביעה',
+        equipment: ['סיר סוטאז\' רחב עם מכסה אטום', 'קערה עמוקה', 'מטרפה', 'פומפייה'],
+        sources: [],
+        ingredients: [
+          { section: 'עוף', name: 'פרגיות (ירך ללא עצם) או חלקי עוף עם עצם', qty: 1000, unit: 'גרם', note: 'חתוך לקוביות גדולות; לא חזה עוף (מתייבש בבישול ארוך)', optional: false },
+          { section: 'טיגון וארומטים', name: 'שמן זית', qty: 3, unit: 'כפות', note: 'לטיגון ראשוני', optional: false },
+          { section: 'טיגון וארומטים', name: 'שום', qty: 5, unit: 'שיניים', note: 'כתושות או קצוצות דק', optional: false },
+          { section: 'טיגון וארומטים', name: 'ג\'ינג\'ר טרי', qty: 1, unit: 'כף מלאה', note: 'מגורר בפומפייה', optional: false },
+          { section: 'רוטב', name: 'חמאת בוטנים (עדיף חלקה טבעית)', qty: 4, unit: 'כפות גדושות', note: '', optional: false },
+          { section: 'רוטב', name: 'רוטב צ\'ילי מתוק', qty: 4, unit: 'כפות', note: '', optional: false },
+          { section: 'רוטב', name: 'רוטב טריאקי', qty: 3, unit: 'כפות', note: '', optional: false },
+          { section: 'רוטב', name: 'רוטב סויה איכותית', qty: 3, unit: 'כפות', note: 'לא "בטעם סויה"', optional: false },
+          { section: 'רוטב', name: 'סילאן', qty: 1.5, unit: 'כפות', note: '', optional: false },
+          { section: 'רוטב', name: 'מים חמים', qty: 1.5, unit: 'כוסות', note: 'לדילול חמאת הבוטנים (אפשר להחליף כוס אחת בקרם קוקוס)', optional: false },
+          { section: 'להגשה', name: 'בוטנים קלויים קצוצים גס', qty: 0.33, unit: 'כוס', note: '', optional: false },
+          { section: 'להגשה', name: 'בצל ירוק קצוץ טבעות', qty: 3.5, unit: 'גבעולים', note: '3–4 גבעולים (החלק הלבן והירוק)', optional: false },
+          { section: 'שדרוגים', name: 'קרם קוקוס (במקום 1 כוס מים)', qty: 1, unit: 'כוס', note: 'אופציונלי — שדרוג אקזוטי לכיוון קארי מסאמאן', optional: true },
+          { section: 'שדרוגים', name: 'ליים או לימון טרי', qty: 0.5, unit: 'יחידה', note: 'אופציונלי — לסחיטה 5 דק\' לפני הסוף לאיזון חמיצות', optional: true },
+          { section: 'שדרוגים', name: 'פרחי ברוקולי קטנים או רצועות פלפל אדום', qty: 1, unit: 'כוס', note: 'אופציונלי — להוסיף חצי שעה לתוך הבישול', optional: true },
+          { section: 'שדרוגים', name: 'מחית צ\'ילי חריף (סריראצ\'ה / סמבאל) או צ\'ילי טרי', qty: 1, unit: 'כפית', note: 'אופציונלי — לפיקנטיות', optional: true }
+        ],
+        prepSteps: [
+          { text: 'חותכים את הפרגיות לקוביות גדולות, כותשים את השום ומגרדים את הג\'ינג\'ר בפומפייה.', minutes: 7, note: '', optional: false },
+          { text: 'קוצצים את הבצל הירוק והבוטנים הקלויים ושומרים בצד להגשה.', minutes: 3, note: '', optional: false },
+          { text: 'הכנת הרוטב: טורפים בקערה עמוקה חמאת בוטנים, צ\'ילי מתוק, טריאקי, סויה וסילאן, ומוסיפים מים חמים (או קרם קוקוס) בהדרגה עד לנוזל חלק ואחיד.', minutes: 4, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'סגירת העוף: מחממים שמן זית בסיר סוטאז\' רחב על אש גבוהה ומטגנים את העוף תוך ערבוב מדי פעם עד השחמה יפה מכל הצדדים.', minutes: 7, note: '6–8 דק\'', optional: false },
+          { text: 'הארומה: מנמיכים לאש בינונית, מוסיפים שום וג\'ינג\'ר (וצ\'ילי חריף אופציונלי) ומערבבים מהר דקה אחת בלבד (זהירות לא לשרוף את השום).', minutes: 1, note: '', optional: false },
+          { text: 'הבישול הארוך: מוזגים את הרוטב לסיר, מביאים לרתיחה, מנמיכים לאש מינימלית, מכסים במכסה אטום ומבשלים כשעה. לערבב קל מהתחתית כל 15–20 דק\'.', minutes: 55, note: '50–60 דק\'; למנוע הידבקות חמאת הבוטנים', optional: false },
+          { text: 'הוספת פרחי ברוקולי או רצועות פלפל אדום (חצי שעה לתוך הבישול).', minutes: 1, note: 'אופציונלי — תוספת ירק', optional: true },
+          { text: 'אם הרוטב דליל מדי — מבשלים 5 דק\' ללא מכסה לצמצום; סוחטים חצי ליים/לימון טרי 5 דק\' לפני הסוף.', minutes: 5, note: 'אופציונלי — צמצום ואיזון חמיצות', optional: true },
+          { text: 'מכבים את האש, מפזרים מעל בוטנים קצוצים ובצל ירוק ומגישים מיד (הכי טעים על אורז לבן נקי).', minutes: 2, note: '', optional: false }
+        ]
+      },
+      {
+        id: 'yaeli-tuna-pizza',
+        title: 'פיצה טונה של יעלי',
+        category: 'ארוחת ערב / חלבון',
+        baseServings: 1,
+        servingNote: 'פיצה שלמה = ארוחה מלאה ומשביעה עשירה בחלבון',
+        equipment: ['קערה', 'תבנית תנור', 'נייר אפייה'],
+        sources: [],
+        ingredients: [
+          { section: 'בסיס', name: 'טונה משומרת (מסוננת היטב)', qty: 1, unit: 'קופסה', note: 'חבילה של טונה', optional: false },
+          { section: 'בסיס', name: 'ביצים', qty: 2, unit: 'יחידות', note: '', optional: false },
+          { section: 'בסיס', name: 'שיבולת שועל או קמח', qty: 1, unit: 'כף', note: '', optional: false },
+          { section: 'בסיס', name: 'גבינה לבנה או קוטג\'', qty: 3, unit: 'כפות', note: '', optional: false },
+          { section: 'תיבול', name: 'מלח', qty: 0.5, unit: 'כפית', note: 'לפי הטעם', optional: false },
+          { section: 'תיבול', name: 'פלפל שחור', qty: 0.25, unit: 'כפית', note: 'לפי הטעם', optional: false },
+          { section: 'ציפוי', name: 'רוטב עגבניות / רוטב פיצה', qty: 3, unit: 'כפות', note: 'למריחה לאחר האפייה הראשונה', optional: false },
+          { section: 'ציפוי', name: 'גבינה צהובה / מוצרלה מגורדת', qty: 50, unit: 'גרם', note: 'לפיזור מעל הרוטב', optional: false },
+          { section: 'ציפוי', name: 'תוספות לבחירה (זיתים, תירס, פטריות, בצל)', qty: 2, unit: 'כפות', note: 'אופציונלי', optional: true }
+        ],
+        prepSteps: [
+          { text: 'מחממים תנור מראש ל-180 מעלות ומרפדים תבנית בנייר אפייה.', minutes: 10, note: '', optional: false },
+          { text: 'מסננים היטב את הטונה מהנוזלים/שמן.', minutes: 2, note: '', optional: false },
+          { text: 'מערבבים בקערה טונה, ביצים, שיבולת שועל/קמח, גבינה לבנה/קוטג\', מלח ופלפל, ומשטחים אחיד על נייר האפייה.', minutes: 4, note: '', optional: false }
+        ],
+        cookSteps: [
+          { text: 'אופים את הבסיס ב-180 מעלות למשך 20 דקות.', minutes: 20, note: '', optional: false },
+          { text: 'מוציאים מהתנור, מורחים רוטב ומפזרים גבינה (ותוספות אופציונליות).', minutes: 2, note: '', optional: false },
+          { text: 'מכניסים חזרה לתנור ל-5–10 דקות נוספות עד שהגבינה נמסה ומזהיבה.', minutes: 8, note: '5–10 דק\'', optional: false }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'eran_recipes_book_v2';
+    const CUSTOM_STORAGE_KEY = 'eran_recipes_custom_v1';
+    const SHEET_ID = '11zQZ5P30dvlWzO7Rj0kcM2r4f7rIvIwUqhEYjaZb8hs';
+    const SHEET_DATA_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=DATA_JSON`;
+
+    function loadRecipes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return INITIAL_RECIPES.slice();
+    }
+
+    function saveRecipes(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    const state = {
+      recipes: loadRecipes(),
+      activeView: 'index', // 'index' or recipe.id
+      searchQuery: '',
+      categoryFilter: 'הכול',
+      hideOptional: false,
+      plannedServings: {}, // recipeId -> number
+      checkedIngredients: {}, // `${recipeId}-${idx}` -> bool
+      checkedSteps: {}, // `${recipeId}-${type}-${idx}` -> bool
+      timer: {
+        intervalId: null,
+        remainingSeconds: 0,
+        running: false,
+        label: ''
+      }
+    };
+
+    function sortRecipesAlpha(list) {
+      return list.slice().sort((a, b) => a.title.localeCompare(b.title, 'he'));
+    }
+
+    function getPrepMinutes(r) {
+      return r.prepSteps.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
+    }
+
+    function getCookMinutes(r) {
+      return r.cookSteps.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
+    }
+
+    function getTotalMinutes(r) {
+      return getPrepMinutes(r) + getCookMinutes(r);
+    }
+
+    function getPlanned(r) {
+      const val = state.plannedServings[r.id];
+      return (typeof val === 'number' && val > 0) ? val : r.baseServings;
+    }
+
+    function formatQty(baseQty, baseServings, planned) {
+      if (typeof baseQty !== 'number' || isNaN(baseQty) || !baseServings) return baseQty;
+      const scaled = baseQty * (planned / baseServings);
+      const rounded = Math.round(scaled * 100) / 100;
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('רשימת המצרכים הועתקה!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('רשימת המצרכים הועתקה!');
+      } catch (e) {
+        showToast('לא ניתן להעתיק אוטומטית בדפדפן זה');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Timer logic
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const pill = document.getElementById('globalTimerPill');
+      const text = document.getElementById('globalTimerText');
+      const toggle = document.getElementById('globalTimerToggle');
+      if (state.timer.remainingSeconds > 0 || state.timer.running) {
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        text.textContent = `⏱ ${formatClock(state.timer.remainingSeconds)}`;
+        toggle.textContent = state.timer.running ? 'השהה' : 'המשך';
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+      }
+    }
+
+    function startStepTimer(minutes, label) {
+      if (state.timer.intervalId) clearInterval(state.timer.intervalId);
+      state.timer.remainingSeconds = Math.max(1, Math.round(minutes * 60));
+      state.timer.running = true;
+      state.timer.label = label;
+      updateTimerUI();
+      showToast(`טיימר הופעל ל-${minutes} דקות`);
+      state.timer.intervalId = setInterval(() => {
+        if (!state.timer.running) return;
+        state.timer.remainingSeconds -= 1;
+        if (state.timer.remainingSeconds <= 0) {
+          clearInterval(state.timer.intervalId);
+          state.timer.intervalId = null;
+          state.timer.remainingSeconds = 0;
+          state.timer.running = false;
+          updateTimerUI();
+          showToast('הזמן לשלב הסתיים! 🍽️');
+          return;
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function getFilteredRecipes() {
+      const sorted = sortRecipesAlpha(state.recipes);
+      const q = state.searchQuery.trim().toLowerCase();
+      return sorted.filter(r => {
+        const matchesCat = state.categoryFilter === 'הכול' || r.category.includes(state.categoryFilter);
+        if (!matchesCat) return false;
+        if (!q) return true;
+        if (r.title.toLowerCase().includes(q) || r.category.toLowerCase().includes(q)) return true;
+        return r.ingredients.some(i => i.name.toLowerCase().includes(q));
+      });
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    function renderSidebar() {
+      const sorted = sortRecipesAlpha(state.recipes);
+      document.getElementById('recipeCountBadge').textContent = sorted.length;
+
+      const idxBtn = document.getElementById('sidebarIndexBtn');
+      if (state.activeView === 'index') {
+        idxBtn.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-sm transition bg-tealDeep text-white shadow-sm';
+      } else {
+        idxBtn.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-sm transition bg-mintSoft text-tealDark hover:bg-teal-100';
+      }
+
+      const listEl = document.getElementById('sidebarList');
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = sorted.filter(r => !q || r.title.toLowerCase().includes(q) || r.ingredients.some(i => i.name.toLowerCase().includes(q)));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="p-4 text-center text-xs text-slate-400">לא נמצאו מתכונים תואמים</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const active = state.activeView === r.id;
+        const total = getTotalMinutes(r);
+        return `
+          <button type="button" data-recipe-id="${escapeHtml(r.id)}" class="sidebar-recipe-btn w-full text-right px-3 py-2.5 rounded-xl transition flex items-center justify-between gap-2 ${active ? 'bg-terracottaLight text-terracotta font-bold border border-terracotta/30' : 'text-slate-700 hover:bg-mintSoft'}">
+            <span class="truncate text-sm">${escapeHtml(r.title)}</span>
+            <span class="text-[11px] shrink-0 px-1.5 py-0.5 rounded-md ${active ? 'bg-terracotta text-white' : 'bg-slate-100 text-slate-500'}">${total} דק'</span>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.sidebar-recipe-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeView = btn.dataset.recipeId;
+          closeMobileSidebar();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderIndexView() {
+      const allSorted = sortRecipesAlpha(state.recipes);
+      const filtered = getFilteredRecipes();
+      const avgPrep = allSorted.length ? (allSorted.reduce((s, r) => s + getPrepMinutes(r), 0) / allSorted.length).toFixed(1) : 0;
+      const avgCook = allSorted.length ? (allSorted.reduce((s, r) => s + getCookMinutes(r), 0) / allSorted.length).toFixed(1) : 0;
+      const avgTotal = allSorted.length ? (allSorted.reduce((s, r) => s + getTotalMinutes(r), 0) / allSorted.length).toFixed(1) : 0;
+
+      const filterPills = ['הכול', 'מנה עיקרית', 'תוספת', 'חלבון', 'דגים', 'טבעוני', 'צמחוני', 'קינוח'];
+
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="space-y-6">
+          <!-- Hero Summary Banner -->
+          <section class="bg-gradient-to-l from-tealDeep to-tealDark text-white rounded-2xl p-5 sm:p-6 shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <span class="inline-block text-xs font-semibold bg-mintBadge text-tealDark px-2.5 py-1 rounded-full mb-2">אינדקס מתכונים מרכזי</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">מה מבשלים היום?</h2>
+                <p class="text-sm text-teal-100 mt-1">כל המתכונים מסודרים לפי א'-ב' עם מנות נדיבות, חישוב כמויות אוטומטי וטיימרים לכל שלב.</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                <div class="bg-white/10 backdrop-blur rounded-xl px-3.5 py-2.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-mintBadge">${allSorted.length}</div>
+                  <div class="text-[11px] text-teal-100">מתכונים בספר</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl px-3.5 py-2.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold">${avgPrep}</div>
+                  <div class="text-[11px] text-teal-100">ממוצע הכנה (דק')</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-xl px-3.5 py-2.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold">${avgTotal}</div>
+                  <div class="text-[11px] text-teal-100">ממוצע כולל (דק')</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            ${filterPills.map(cat => `
+              <button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition ${state.categoryFilter === cat ? 'bg-terracotta text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-tealDeep hover:text-tealDeep'}">
+                ${escapeHtml(cat)}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Recipe Cards Grid -->
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+              לא נמצאו מתכונים התואמים לסינון הנוכחי.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              ${filtered.map(r => {
+                const prep = getPrepMinutes(r);
+                const cook = getCookMinutes(r);
+                const total = prep + cook;
+                const optCount = r.ingredients.filter(i => i.optional).length + r.prepSteps.filter(s => s.optional).length + r.cookSteps.filter(s => s.optional).length;
+                return `
+                  <article data-open-recipe="${escapeHtml(r.id)}" class="recipe-card bg-white rounded-2xl border border-slate-200 hover:border-tealDeep hover:shadow-lg transition cursor-pointer flex flex-col justify-between overflow-hidden group">
+                    <div class="p-5 space-y-3">
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-mintSoft text-tealDark border border-teal-200">${escapeHtml(r.category)}</span>
+                        <span class="text-xs font-bold text-terracotta bg-terracottaLight px-2.5 py-0.5 rounded-full">⏱ ${total} דק'</span>
+                      </div>
+                      <h3 class="text-lg font-bold text-slate-800 group-hover:text-tealDeep transition">${escapeHtml(r.title)}</h3>
+                      <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(r.servingNote || '')}</p>
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${r.equipment.slice(0, 3).map(eq => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${escapeHtml(eq)}</span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="px-5 py-3 bg-mintSoft/80 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                      <div class="flex items-center gap-3">
+                        <span><strong>${r.baseServings}</strong> מנות בסיס</span>
+                        <span>הכנה ${prep} • בישול ${cook}</span>
+                      </div>
+                      ${optCount > 0 ? `<span class="bg-amberOpt text-amberText px-2 py-0.5 rounded-md font-medium">${optCount} אופציונלי</span>` : ''}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      main.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.categoryFilter = btn.dataset.cat;
+          renderIndexView();
+        });
+      });
+
+      main.querySelectorAll('.recipe-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.activeView = card.dataset.openRecipe;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderRecipeView(r) {
+      const planned = getPlanned(r);
+      const prepMin = getPrepMinutes(r);
+      const cookMin = getCookMinutes(r);
+      const totalMin = prepMin + cookMin;
+
+      // Group ingredients by section preserving order
+      const sections = [];
+      r.ingredients.forEach((ing, idx) => {
+        if (state.hideOptional && ing.optional) return;
+        let sec = sections.find(s => s.name === ing.section);
+        if (!sec) {
+          sec = { name: ing.section, items: [] };
+          sections.push(sec);
+        }
+        sec.items.push({ ...ing, originalIdx: idx });
+      });
+
+      const renderStepRows = (steps, type) => {
+        const visible = steps
+          .map((s, idx) => ({ ...s, idx }))
+          .filter(s => !(state.hideOptional && s.optional));
+        if (visible.length === 0) {
+          return '<p class="text-xs text-slate-400 p-3">אין שלבים להצגה בחלק זה.</p>';
+        }
+        return visible.map(s => {
+          const key = `${r.id}-${type}-${s.idx}`;
+          const done = !!state.checkedSteps[key];
+          return `
+            <div class="p-3.5 rounded-xl border transition flex items-start gap-3 ${s.optional ? 'bg-amberOpt/75 border-amber-300' : 'bg-white border-slate-200 hover:border-teal-200'}">
+              <input type="checkbox" data-step-key="${escapeHtml(key)}" ${done ? 'checked' : ''} class="step-check mt-1 w-4 h-4 accent-tealDeep rounded cursor-pointer shrink-0" />
+              <div class="flex-1 min-w-0 ${done ? 'step-done' : ''}">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-sm leading-relaxed ${s.optional ? 'text-amberText font-medium' : 'text-slate-800'}">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold ml-1.5 ${s.optional ? 'bg-amber-200 text-amberText' : 'bg-tealDeep/10 text-tealDeep'}">${s.idx + 1}</span>
+                    ${escapeHtml(s.text)}
+                  </p>
+                  <button type="button" data-timer-min="${s.minutes}" data-timer-label="${escapeHtml(r.title)}" class="start-timer-btn shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full transition flex items-center gap-1 ${s.optional ? 'bg-amber-200/80 text-amberText hover:bg-amber-300' : 'bg-mintSoft text-tealDark border border-teal-200 hover:bg-mintBadge'}" title="לחץ להפעלת טיימר">
+                    ⏱ ${s.minutes} דק'
+                  </button>
+                </div>
+                ${(s.note || s.optional) ? `
+                  <div class="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                    ${s.optional ? '<span class="px-2 py-0.5 rounded-md bg-amber-200/90 text-amberText font-semibold">אופציונלי</span>' : ''}
+                    ${s.note ? `<span class="${s.optional ? 'text-amber-900/80' : 'text-slate-500'}">${escapeHtml(s.note)}</span>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="space-y-6">
+          <!-- Recipe Top Card -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-tealDeep text-white p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <button id="backToIndexBtn" type="button" class="text-xs font-semibold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full transition">← חזרה לאינדקס מתכונים</button>
+                <span class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">${escapeHtml(r.category)}</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">${escapeHtml(r.title)}</h2>
+              ${r.servingNote ? `<p class="text-xs sm:text-sm text-teal-100 mt-1.5">💡 ${escapeHtml(r.servingNote)}</p>` : ''}
+            </div>
+
+            <!-- Interactive Servings + Time Summary Bar -->
+            <div class="p-4 sm:p-5 bg-mintSoft/60 grid grid-cols-1 md:grid-cols-12 gap-4 items-center border-b border-slate-100">
+              <!-- Editable Servings Control -->
+              <div class="md:col-span-5 bg-mintBadge/50 border-2 border-tealDeep rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-tealDark">כמות מנות מתוכננת</div>
+                  <div class="text-[11px] text-tealDark/75">מנות בסיס במתכון: ${r.baseServings}</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="decServingsBtn" type="button" class="w-9 h-9 rounded-xl bg-white border border-tealDeep/30 text-tealDark font-bold text-lg hover:bg-tealDeep hover:text-white transition">−</button>
+                  <input id="servingsInput" type="number" min="0.5" step="0.5" value="${planned}" class="w-16 h-9 text-center font-extrabold text-lg text-tealDark bg-white border border-tealDeep/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealDeep" />
+                  <button id="incServingsBtn" type="button" class="w-9 h-9 rounded-xl bg-white border border-tealDeep/30 text-tealDark font-bold text-lg hover:bg-tealDeep hover:text-white transition">+</button>
+                </div>
+              </div>
+
+              <!-- Time Breakdown -->
+              <div class="md:col-span-7 grid grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-xl border border-slate-200 p-3 text-center">
+                  <div class="text-xs text-slate-500">הכנה מקדימה</div>
+                  <div class="text-lg sm:text-xl font-extrabold text-tealDark mt-0.5">${prepMin} <span class="text-xs font-normal">דק'</span></div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-3 text-center">
+                  <div class="text-xs text-slate-500">בישול / אפייה</div>
+                  <div class="text-lg sm:text-xl font-extrabold text-terracotta mt-0.5">${cookMin} <span class="text-xs font-normal">דק'</span></div>
+                </div>
+                <div class="bg-tealDeep text-white rounded-xl p-3 text-center shadow-sm">
+                  <div class="text-xs text-teal-100">זמן כולל משוער</div>
+                  <div class="text-lg sm:text-xl font-extrabold mt-0.5">${totalMin} <span class="text-xs font-normal">דק'</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equipment & Controls Strip -->
+            <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-3 bg-white text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-slate-600 ml-1">ציוד נדרש:</span>
+                ${r.equipment.map(eq => `<span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${escapeHtml(eq)}</span>`).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-amberOpt text-amberText px-2.5 py-1 rounded-lg font-medium select-none">
+                  <input id="toggleOptionalCheck" type="checkbox" ${state.hideOptional ? 'checked' : ''} class="accent-amber-700" />
+                  הסתר אופציונליים
+                </label>
+                <button id="copyIngredientsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-mintSoft text-tealDark border border-teal-200 hover:bg-teal-100 font-semibold transition">📋 העתק מצרכים</button>
+                <button id="resetChecksBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium transition">אפס סימונים</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Two-Column Content: Ingredients + Instructions -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- Ingredients Column (Right in RTL) -->
+            <section class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="bg-terracotta text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-bold text-base">🥗 רשימת מצרכים</h3>
+                <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">מותאם ל-${planned} מנות</span>
+              </div>
+              <div class="p-4 space-y-4">
+                ${sections.map(sec => `
+                  <div>
+                    <div class="text-xs font-bold text-tealDeep uppercase tracking-wide mb-2 pb-1 border-b border-slate-100">${escapeHtml(sec.name)}</div>
+                    <div class="space-y-1.5">
+                      ${sec.items.map(ing => {
+                        const key = `${r.id}-${ing.originalIdx}`;
+                        const checked = !!state.checkedIngredients[key];
+                        const qtyStr = formatQty(ing.qty, r.baseServings, planned);
+                        return `
+                          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${ing.optional ? 'bg-amberOpt/80 border-amber-300' : 'bg-mintSoft/40 border-slate-100 hover:border-teal-200'}">
+                            <input type="checkbox" data-ing-key="${escapeHtml(key)}" ${checked ? 'checked' : ''} class="ing-check mt-0.5 w-4 h-4 accent-tealDeep rounded shrink-0" />
+                            <div class="flex-1 min-w-0 ${checked ? 'step-done' : ''}">
+                              <div class="flex items-baseline justify-between gap-2">
+                                <span class="text-sm font-medium ${ing.optional ? 'text-amberText' : 'text-slate-800'}">${escapeHtml(ing.name)}</span>
+                                <span class="text-sm font-extrabold shrink-0 ${ing.optional ? 'text-amberText' : 'text-tealDark'}">${escapeHtml(qtyStr)} ${escapeHtml(ing.unit)}</span>
+                              </div>
+                              ${(ing.note || ing.optional) ? `
+                                <div class="text-[11px] mt-0.5 flex flex-wrap items-center gap-1.5 ${ing.optional ? 'text-amber-900/80' : 'text-slate-500'}">
+                                  ${ing.optional ? '<span class="px-1.5 py-0.2 rounded bg-amber-200 text-amberText font-semibold">אופציונלי</span>' : ''}
+                                  ${ing.note ? `<span>${escapeHtml(ing.note)}</span>` : ''}
+                                </div>
+                              ` : ''}
+                            </div>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Instructions Column (Left in RTL) -->
+            <section class="xl:col-span-7 space-y-5">
+              <!-- Section 1: Prep -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-tealDark text-white px-5 py-3.5 flex items-center justify-between">
+                  <h3 class="font-bold text-base">🔪 1. הכנות מקדימות לפני תחילת הבישולים</h3>
+                  <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full">סה"כ ${prepMin} דק'</span>
+                </div>
+                <div class="p-4 space-y-2.5">
+                  ${renderStepRows(r.prepSteps, 'prep')}
+                </div>
+              </div>
+
+              <!-- Section 2: Cooking -->
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-terracotta text-white px-5 py-3.5 flex items-center justify-between">
+                  <h3 class="font-bold text-base">🔥 2. שלבי הבישול עצמו</h3>
+                  <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">סה"כ ${cookMin} דק'</span>
+                </div>
+                <div class="p-4 space-y-2.5">
+                  ${renderStepRows(r.cookSteps, 'cook')}
+                </div>
+              </div>
+
+              ${r.sources && r.sources.length > 0 ? `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <span class="font-semibold text-slate-700">מקורות להשלמת זמנים/יחסים:</span>
+                  ${r.sources.map(src => `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="text-tealDeep underline hover:text-terracotta">${escapeHtml(src.label)}</a>`).join(' • ')}
+                </div>
+              ` : ''}
+            </section>
+          </div>
+        </div>
+      `;
+
+      // Bind recipe view events
+      document.getElementById('backToIndexBtn').addEventListener('click', () => {
+        state.activeView = 'index';
+        renderAll();
+      });
+
+      const updateServings = (val) => {
+        const num = parseFloat(val);
+        if (!isNaN(num) && num > 0) {
+          state.plannedServings[r.id] = Math.round(num * 10) / 10;
+          renderRecipeView(r);
+        }
+      };
+
+      document.getElementById('decServingsBtn').addEventListener('click', () => {
+        const next = Math.max(0.5, planned - (planned <= 2 ? 0.5 : 1));
+        updateServings(next);
+      });
+      document.getElementById('incServingsBtn').addEventListener('click', () => {
+        const next = planned + (planned < 2 ? 0.5 : 1);
+        updateServings(next);
+      });
+      document.getElementById('servingsInput').addEventListener('change', (e) => {
+        updateServings(e.target.value);
+      });
+
+      document.getElementById('toggleOptionalCheck').addEventListener('change', (e) => {
+        state.hideOptional = e.target.checked;
+        renderRecipeView(r);
+      });
+
+      document.getElementById('copyIngredientsBtn').addEventListener('click', () => {
+        const lines = [`מצרכים עבור ${r.title} (${planned} מנות):`];
+        r.ingredients.forEach((ing, idx) => {
+          if (state.hideOptional && ing.optional) return;
+          if (state.checkedIngredients[`${r.id}-${idx}`]) return;
+          const q = formatQty(ing.qty, r.baseServings, planned);
+          lines.push(`• ${ing.name}: ${q} ${ing.unit}${ing.optional ? ' (אופציונלי)' : ''}`);
+        });
+        copyText(lines.join('\n'));
+      });
+
+      document.getElementById('resetChecksBtn').addEventListener('click', () => {
+        Object.keys(state.checkedIngredients).forEach(k => { if (k.startsWith(r.id + '-')) delete state.checkedIngredients[k]; });
+        Object.keys(state.checkedSteps).forEach(k => { if (k.startsWith(r.id + '-')) delete state.checkedSteps[k]; });
+        renderRecipeView(r);
+        showToast('כל הסימונים אופסו');
+      });
+
+      main.querySelectorAll('.ing-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.checkedIngredients[cb.dataset.ingKey] = cb.checked;
+          renderRecipeView(r);
+        });
+      });
+
+      main.querySelectorAll('.step-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.checkedSteps[cb.dataset.stepKey] = cb.checked;
+          renderRecipeView(r);
+        });
+      });
+
+      main.querySelectorAll('.start-timer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          startStepTimer(parseFloat(btn.dataset.timerMin) || 1, btn.dataset.timerLabel);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderSidebar();
+      if (state.activeView === 'index') {
+        renderIndexView();
+      } else {
+        const found = state.recipes.find(r => r.id === state.activeView);
+        if (found) renderRecipeView(found);
+        else {
+          state.activeView = 'index';
+          renderIndexView();
+        }
+      }
+    }
+
+    // Global Event Listeners
+    document.getElementById('goHomeBtn').addEventListener('click', () => {
+      state.activeView = 'index';
+      renderAll();
+    });
+
+    document.getElementById('sidebarIndexBtn').addEventListener('click', () => {
+      state.activeView = 'index';
+      closeMobileSidebar();
+      renderAll();
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+    });
+
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderSidebar();
+      if (state.activeView === 'index') renderIndexView();
+    });
+
+    // Global timer buttons
+    document.getElementById('globalTimerToggle').addEventListener('click', () => {
+      state.timer.running = !state.timer.running;
+      updateTimerUI();
+    });
+    document.getElementById('globalTimerStop').addEventListener('click', () => {
+      if (state.timer.intervalId) clearInterval(state.timer.intervalId);
+      state.timer.intervalId = null;
+      state.timer.remainingSeconds = 0;
+      state.timer.running = false;
+      updateTimerUI();
+    });
+
+    // Add Recipe Modal
+    const modal = document.getElementById('addRecipeModal');
+    const openModal = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); };
+    const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+
+    document.getElementById('openAddModalBtn').addEventListener('click', openModal);
+    document.getElementById('closeAddModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelAddModalBtn').addEventListener('click', closeModal);
+
+    document.getElementById('addRecipeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCategory').value.trim() || 'כללי';
+      const baseServings = parseFloat(document.getElementById('newServings').value) || 2;
+      const equipment = document.getElementById('newEquipment').value.split(',').map(s => s.trim()).filter(Boolean);
+      const servingNote = document.getElementById('newServingNote').value.trim();
+
+      const parseIngredients = (raw) => raw.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+        const parts = line.split('|').map(p => p.trim());
+        const qtyNum = parseFloat(parts[1]);
+        const isOpt = (parts[3] || '').includes('אופציונלי') || (parts[2] || '').includes('אופציונלי');
+        return {
+          section: 'מצרכים',
+          name: parts[0] || line,
+          qty: isNaN(qtyNum) ? 1 : qtyNum,
+          unit: parts[2] || 'יחידה',
+          note: isOpt ? 'אופציונלי' : '',
+          optional: isOpt
+        };
+      });
+
+      const parseSteps = (raw) => raw.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+        const parts = line.split('|').map(p => p.trim());
+        const mins = parseFloat(parts[1]);
+        const isOpt = (parts[2] || '').includes('אופציונלי');
+        return {
+          text: parts[0] || line,
+          minutes: isNaN(mins) ? 5 : mins,
+          note: isOpt ? 'אופציונלי' : '',
+          optional: isOpt
+        };
+      });
+
+      const newRecipe = {
+        id: 'custom-' + Date.now(),
+        title,
+        category,
+        baseServings,
+        servingNote,
+        equipment: equipment.length ? equipment : ['כלי בישול בסיסיים'],
+        sources: [],
+        ingredients: parseIngredients(document.getElementById('newIngredients').value),
+        prepSteps: parseSteps(document.getElementById('newPrep').value),
+        cookSteps: parseSteps(document.getElementById('newCook').value)
+      };
+
+      const custom = loadCustomRecipes();
+      custom.push(newRecipe);
+      saveCustomRecipes(custom);
+      state.recipes.push(newRecipe);
+      saveRecipes(state.recipes);
+      state.activeView = newRecipe.id;
+      document.getElementById('addRecipeForm').reset();
+      closeModal();
+      renderAll();
+      showToast(`"${title}" נוסף לספר לפי סדר א'-ב'!`);
+    });
+
+    function loadCustomRecipes() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveCustomRecipes(list) {
+      try {
+        localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function mergeRecipes(remoteList, customList) {
+      const map = new Map();
+      remoteList.forEach(r => { if (r && r.id && r.title) map.set(r.id, r); });
+      customList.forEach(r => { if (r && r.id && r.title && !map.has(r.id)) map.set(r.id, r); });
+      return Array.from(map.values());
+    }
+
+    function setSyncStatus(mode, text) {
+      const icon = document.getElementById('syncIcon');
+      const label = document.getElementById('syncStatusText');
+      if (!icon || !label) return;
+      if (mode === 'loading') {
+        icon.textContent = '⏳';
+        label.textContent = text || 'מסנכרן...';
+      } else if (mode === 'synced') {
+        icon.textContent = '☁️';
+        label.textContent = text || 'מסונכרן';
+      } else {
+        icon.textContent = '🔄';
+        label.textContent = text || 'עותק מקומי';
+      }
+    }
+
+    async function syncFromGoogleSheet(manual = false) {
+      setSyncStatus('loading', 'מסנכרן...');
+      try {
+        const res = await fetch(SHEET_DATA_URL + '&_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const startIdx = text.indexOf('{');
+        const endIdx = text.lastIndexOf('}');
+        if (startIdx === -1 || endIdx === -1) throw new Error('Invalid GViz response');
+        const gviz = JSON.parse(text.slice(startIdx, endIdx + 1));
+        const rows = (gviz.table && Array.isArray(gviz.table.rows)) ? gviz.table.rows : [];
+        const remoteRecipes = [];
+        rows.forEach(row => {
+          const cell = row && row.c && row.c[2];
+          if (cell && typeof cell.v === 'string' && cell.v.trim().startsWith('{')) {
+            try {
+              const obj = JSON.parse(cell.v.trim());
+              if (obj && obj.id && obj.title && Array.isArray(obj.ingredients)) {
+                remoteRecipes.push(obj);
+              }
+            } catch (parseErr) {}
+          }
+        });
+        if (remoteRecipes.length > 0) {
+          const merged = mergeRecipes(remoteRecipes, loadCustomRecipes());
+          state.recipes = merged;
+          saveRecipes(merged);
+          renderAll();
+          setSyncStatus('synced', `מסונכרן (${remoteRecipes.length})`);
+          if (manual) showToast(`סונכרנו ${remoteRecipes.length} מתכונים בהצלחה!`);
+          return;
+        }
+        throw new Error('No recipes parsed');
+      } catch (err) {
+        setSyncStatus('offline', 'עותק מקומי');
+        if (manual) showToast('מציג עותק מקומי (ודא חיבור אינטרנט ושיתוף קישור)');
+      }
+    }
+
+    document.getElementById('syncCloudBtn').addEventListener('click', () => {
+      syncFromGoogleSheet(true);
+    });
+
+    // Init
+    renderAll();
+    syncFromGoogleSheet(false);
+  </script>
+</body>
+</html>
